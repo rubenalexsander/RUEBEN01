@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Adivina</title>
+
+        <script>
+            let numeroSecreto = Math.floor(Math.random() * 10) + 1;
+            let intentosRestantes = 3;
+
+            function verificarNumero() {
+                const numeroUsuario = parseInt(document.getElementById("numeroUsuario").value);
+                const mensaje = document.getElementById("mensaje");
+                const intentosElement = document.getElementById("intentos");
+            
+
+                // Validamos la entrada
+                if(numeroUsuario < 1 || numeroUsuario > 10 || isNaN(numeroUsuario)) {
+                    mensaje.innerHTML = "¡Escribe un numero entre 1 y 10!";
+                    return;
+                }
+
+                //Verificar el acierto
+                if(numeroUsuario === numeroSecreto) {
+                    mensaje.innerHTML = `¡Ganaste! ¡Eres un genio! -- by Ruben`;
+                    mensaje.style.color = "green";
+                } else {
+                    intentosRestantes--;
+                    intentosElement.textContent = `intentos restantes: ${intentosRestantes}`;
+
+                    //Dar pistas
+
+                    //Si se quedan sin intentos
+                    if(intentosRestantes === 0) {
+                        mensaje.innerHTML = `¡perdiste ! El numero secreto era: ${numeroSecreto}. by Ruben`;
+                        mensaje.style.color = "red";
+                    }
+                }
+               
+            }
+        </script>
+    </head>
+    <body>
+        <h1>Adivina el numero secreto!</h1>
+        <p>Tienes 3 intentos para adivinar un numero entre 1 y 10.</p>
+
+        <input type="number" id="numeroUsuario" min="1" max="10" placeholder="Escribe tu numero"></input>
+        <button onclick="verificarNumero()">!!!intentar¡¡¡</button>
+
+        <p id="mensaje"></p>
+        <p id="intentos">intentos restantes: 1</p>
+
+    </body>
+</html>
